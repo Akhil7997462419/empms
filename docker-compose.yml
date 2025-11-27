@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ecommerce-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecommerce
+      MYSQL_USER: srikar
+      MYSQL_PASSWORD: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Optional: expose MySQL to host (Workbench, DBeaver)
+    ports:
+      - "3307:3306"
+
+  backend:
+    container_name: ecommerce-backend
+    build: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 3000
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ecommerce
+      SPRING_DATASOURCE_USERNAME: srikar
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQLDialect
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    container_name: ecommerce-frontend
+    build: ./Front-End Folder
+    depends_on:
+      - backend
+    ports:
+      - "3002:80"
+    restart: unless-stopped
+    # If nginx is used inside frontend, proxy /api to "backend:7000"
+
+volumes:
+  mysql_data: {}

@@ -1,0 +1,17 @@
+com\example\ems\security\SecurityConfig.class
+com\example\ems\config\DataInitializer.class
+com\example\ems\repository\AdminRepository.class
+com\example\ems\controller\EmployeeAdminController.class
+com\example\ems\model\Employee.class
+com\example\ems\model\Admin.class
+com\example\ems\config\WebConfig.class
+com\example\ems\controller\AuthController.class
+com\example\ems\repository\CategoryRepository.class
+com\example\ems\controller\EmployeeSelfController.class
+com\example\ems\model\Category.class
+com\example\ems\controller\StatusController.class
+com\example\ems\repository\EmployeeRepository.class
+com\example\ems\service\AuthService.class
+com\example\ems\controller\CategoryAdminController.class
+com\example\ems\security\JwtService.class
+com\example\ems\EmsBackendApplication.class

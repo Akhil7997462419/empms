@@ -32,7 +32,7 @@ public class SecurityConfig {
                 				"/auth/salary_count",
                 				"/auth/admin_records").permitAll()
                         .requestMatchers("/auth/**").hasRole("ADMIN")
-                        .requestMatchers("/employee/**").hasAnyRole("EMPLOYEE", "ADMIN")
+                        .requestMatchers("/employee/**").permitAll()
                         .anyRequest().permitAll()
                 );
         return http.build();
@@ -53,10 +53,14 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
-        config.setAllowedHeaders(List.of("Origin", "Content-Type", "Accept", "Authorization"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.addAllowedOriginPattern("*"); // allow all origins
+        config.addAllowedHeader("*");        // allow all headers
+        config.addAllowedMethod("*");        // allow all HTTP methods (GET, POST, etc.)
         source.registerCorsConfiguration("/**", config);
+//        config.setAllowedOrigins(List.of("http://localhost:9090,http://localhost:5173"));
+//        config.setAllowedHeaders(List.of("Origin", "Content-Type", "Accept", "Authorization"));
+//        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+//        source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
     }
 }

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+@CrossOrigin
 @RestController
 @RequestMapping("/employee")
 public class EmployeeSelfController {
@@ -27,6 +28,8 @@ public class EmployeeSelfController {
     public ResponseEntity<Map<String, Object>> employeeLogin(@RequestBody Map<String, String> body) {
         return ResponseEntity.ok(authService.employeeLogin(body.get("email"), body.get("password")));
     }
+    
+    
 
     @GetMapping("/detail/{id}")
     public ResponseEntity<List<Map<String, Object>>> detail(@PathVariable Long id) {
@@ -51,6 +54,11 @@ public class EmployeeSelfController {
         return ResponseEntity.ok(resp);
     }
 }
+
+
+
+
+
 
 
 

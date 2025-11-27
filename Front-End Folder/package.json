@@ -1,12 +1,12 @@
 {
-  "name": "employeems",
+  "name": "Front-End Folder",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -28,3 +28,4 @@
     "vite": "^4.3.2"
   }
 }
+

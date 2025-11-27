@@ -35,6 +35,3 @@ public class CategoryAdminController {
         return ResponseEntity.ok(resp);
     }
 }
-
-
-
